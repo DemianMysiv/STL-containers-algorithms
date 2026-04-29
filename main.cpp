@@ -1,7 +1,10 @@
 #include <iostream>
 #include <list>
+#include <array>
+#include <deque>
 #include <algorithm>
 #include <ctime>
+#include "TaxApplier.h"
 
 // Функція-предикат (використовується як вказівник)
 bool isOdd(int n) {
@@ -32,6 +35,54 @@ int main() {
 
     std::cout << "Processed list (only even numbers): ";
     printList(numbers);
+    
+    std::cout << std::endl;
+    std::cout<<std::endl;
+    
+    std::array<std::string, 6> names = {
+        "Demyan", "Eduard", "Vlad", "Yaroslav", "Pavlo", "Ivan"
+    };
+
+
+    std::cout << "Original array: " << std::endl;
+    for(auto it = names.begin(); it != names.end(); ++it) {
+        std::cout << *it << std::endl;
+    }
+
+    std::sort(names.begin(), names.end(), [](const std::string& a, const std::string& b) {
+        return a.length() < b.length();
+    });
+
+    std::cout << "Sorted array (by length): " << std::endl;
+    for(auto it = names.begin(); it != names.end(); ++it) {
+        std::cout << *it << std::endl;
+    }   
+    
+    std::cout << std::endl;
+
+
+    std::deque<double> prices = {10.5, 20.0, 15.75, 30.25, 25.0};
+
+    TaxApplier coeff(1.5); // Створюємо об'єкт функціонального об'єкта з коефіцієнтом 1.1
+
+    std::for_each(prices.begin(), prices.end(), coeff);
+
+    std::cout << "Updated prices: " << std::endl;
+    for(auto it = prices.begin(); it != prices.end(); ++it) {
+        std::cout << *it << std::endl;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
 
     return 0;
 }
