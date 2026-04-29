@@ -2,9 +2,11 @@
 #include <list>
 #include <array>
 #include <deque>
+#include <set>
 #include <algorithm>
 #include <ctime>
 #include "TaxApplier.h"
+#include "WithinRange.h"
 
 // Функція-предикат (використовується як вказівник)
 bool isOdd(int n) {
@@ -72,9 +74,18 @@ int main() {
         std::cout << *it << std::endl;
     }
 
+    std::set<int> numbers = {5, 12, 18, 25, 30, 44, 55, 60, 72, 88};
 
+    std::cout << "Set elements: ";
+    for (int n : numbers) std::cout << n << " ";
+    std::cout << "\n";
 
+    int lowerBound = 27;
+    int upperBound = 64;
 
+    int count = std::count_if(numbers.begin(), numbers.end(), WithinRange(lowerBound, upperBound));
+
+    std::cout << "Elements between " << lowerBound << " and " << upperBound << ": " << count << "\n";
 
 
 
