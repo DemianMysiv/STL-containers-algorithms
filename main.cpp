@@ -3,10 +3,13 @@
 #include <array>
 #include <deque>
 #include <set>
+#include <map>
+#include <vector>
 #include <algorithm>
 #include <ctime>
 #include "TaxApplier.h"
 #include "WithinRange.h"
+#include <string>
 
 // Функція-предикат (використовується як вказівник)
 bool isOdd(int n) {
@@ -19,7 +22,7 @@ void printList(std::list<int>& list) {
 }
 
 int main() {
-    // 1. Створення та заповнення списку
+/*     // 1. Створення та заповнення списку
     std::list<int> numbers;
     std::srand(std::time(NULL));
 
@@ -85,15 +88,19 @@ int main() {
 
     int count = std::count_if(numbers.begin(), numbers.end(), WithinRange(lowerBound, upperBound));
 
-    std::cout << "Elements between " << lowerBound << " and " << upperBound << ": " << count << "\n";
+    std::cout << "Elements between " << lowerBound << " and " << upperBound << ": " << count << "\n"; */
+    
+    std::vector<int> numbers = {5, 7, -8, 3, -9};
 
+    for(auto it = numbers.begin(); it!=numbers.end(); ++it){
+        std::cout << *it << std::endl;
+    }
 
+    std::replace_if(numbers.begin(), numbers.end(), [](int x){return x<0;}, 0);
 
-
-
-
-
-
+    for(auto it = numbers.begin(); it!=numbers.end(); ++it){
+        std::cout << *it << std::endl;
+    }
 
     return 0;
-}
+};
