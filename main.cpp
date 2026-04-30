@@ -92,7 +92,7 @@ int main() {
     
     std::vector<int> numbers = {5, 7, -8, 3, -9};
 
-    for(auto it = numbers.begin(); it!=numbers.end(); ++it){
+/*     for(auto it = numbers.begin(); it!=numbers.end(); ++it){
         std::cout << *it << std::endl;
     }
 
@@ -100,7 +100,21 @@ int main() {
 
     for(auto it = numbers.begin(); it!=numbers.end(); ++it){
         std::cout << *it << std::endl;
+    } */
+
+    double sum = 0;
+    int countofnumbres = 0;
+    double average;
+    std::for_each(numbers.begin(), numbers.end(), [&sum, &countofnumbres, &average](int x){
+        sum+=x;
+        countofnumbres++;
+        average=sum/countofnumbres;
     }
+    );
+
+    std::cout<<"Sum: "<<sum<<std::endl;
+    std::cout<<"Average: "<<average<<std::endl;
+
 
     return 0;
 };
